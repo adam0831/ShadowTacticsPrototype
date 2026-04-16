@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>戰術撤離原型 (Tactical Extraction Prototype)</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Jura:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- 戰術 HUD -->
+        <div id="hud">
+            <div class="hud-left">
+                <div class="hud-item health-box">
+                    <span>HP</span> <div class="bar-bg"><div id="hp-bar"></div></div>
+                </div>
+                <div class="hud-item ammo-box">
+                    <span>AMMO</span> <span id="ammo-count">30 / 30</span>
+                </div>
+            </div>
+            
+            <div class="hud-center">
+                <div id="status-message">DEPLOYED IN ZONE</div>
+            </div>
+
+            <div class="hud-right">
+                <div class="hud-item loot-box">
+                    <span>LOOT</span> <span id="loot-value">$0</span>
+                </div>
+                <div class="hud-item timer-box">
+                    <span>TIME</span> <span id="game-timer">05:00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 遊戲主畫布 -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- 結束畫面 Overlay -->
+        <div id="game-over" class="hidden">
+            <h1 id="end-title">KIA</h1>
+            <p id="end-desc">You have lost all your gear.</p>
+            <button id="restart-btn" class="btn">REDEPLOY</button>
+        </div>
+    </div>
+
+    <script src="engine.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

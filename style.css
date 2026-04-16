@@ -1,0 +1,143 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    background-color: #050508;
+    color: #e2e8f0;
+    font-family: 'Jura', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+#game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* 遊戲內十字準心為滑鼠游標 */
+    cursor: crosshair;
+}
+
+/* 戰術 HUD */
+#hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none; /* 讓滑鼠穿透點擊畫布 */
+    z-index: 10;
+}
+
+.hud-item {
+    background: rgba(10, 15, 20, 0.8);
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.1rem;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    text-shadow: 0 0 5px rgba(255,255,255,0.3);
+}
+
+.hud-item span:first-child {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.bar-bg {
+    width: 150px;
+    height: 12px;
+    background: #1a1a24;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+#hp-bar {
+    width: 100%;
+    height: 100%;
+    background: #00e5ff;
+    transition: width 0.2s ease, background 0.2s ease;
+}
+
+.hud-center {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ff5e00;
+    text-shadow: 0 0 10px rgba(255, 94, 0, 0.5);
+    letter-spacing: 2px;
+}
+
+#status-message {
+    background: rgba(0,0,0,0.6);
+    padding: 5px 20px;
+    border: 1px dashed rgba(255, 94, 0, 0.5);
+}
+
+/* 結束畫面 */
+#game-over {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(5, 5, 8, 0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    backdrop-filter: blur(5px);
+}
+
+#game-over.hidden {
+    display: none;
+}
+
+#end-title {
+    font-size: 5rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    letter-spacing: 5px;
+}
+
+.win-title { color: #00e5ff; text-shadow: 0 0 20px rgba(0, 229, 255, 0.5); }
+.lose-title { color: #ff003c; text-shadow: 0 0 20px rgba(255, 0, 60, 0.5); }
+
+#end-desc {
+    font-size: 1.2rem;
+    color: #94a3b8;
+    margin-bottom: 40px;
+}
+
+.btn {
+    background: transparent;
+    border: 2px solid #00e5ff;
+    color: #00e5ff;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    background: rgba(0, 229, 255, 0.2);
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+}
